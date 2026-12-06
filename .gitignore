@@ -8,3 +8,4 @@ spell/*.spl
 
 # Log files
 *.log
+lazy-lock.json
