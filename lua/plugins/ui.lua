@@ -15,12 +15,7 @@ return {
 					statusline = {
 						"snacks_dashboard",
 						"NvimTree",
-						"Avante",
-						"AvanteInput",
-						"AvanteSelectedFiles",
-						"AvanteTodos",
 					},
-					winbar = { "Avante", "AvanteInput", "AvanteSelectedFiles", "AvanteTodos" },
 				},
 				ignore_focus = {},
 				always_divide_middle = true,
@@ -54,20 +49,8 @@ return {
 						"branch",
 						icon = icons.git,
 					},
-					{
-						"diagnostics",
-						symbols = {
-							error = icons.error,
-							warn = icons.warn,
-							info = icons.info,
-							hint = icons.hint,
-						},
-					},
 				},
-				lualine_c = { { "filename", path = 1 } },
-				lualine_x = {
-					"encoding",
-					"filetype",
+				lualine_c = {
 					{
 						"diff",
 						symbols = {
@@ -77,20 +60,24 @@ return {
 						},
 					},
 				},
-				lualine_y = { "progress" },
+				lualine_x = {
+					{
+						"diagnostics",
+						symbols = {
+							error = icons.error,
+							warn = icons.warn,
+							info = icons.info,
+							hint = icons.hint,
+						},
+					},
+					"filetype",
+				},
+				lualine_y = { "encoding" },
 				lualine_z = {
 					function()
 						return os.date("%R")
 					end,
 				},
-			},
-			inactive_sections = {
-				lualine_a = {},
-				lualine_b = {},
-				lualine_c = { { "filename", path = 1 } },
-				lualine_x = {},
-				lualine_y = {},
-				lualine_z = {},
 			},
 			tabline = {},
 			winbar = {},
