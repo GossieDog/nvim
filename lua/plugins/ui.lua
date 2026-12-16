@@ -70,9 +70,8 @@ return {
 							hint = icons.hint,
 						},
 					},
-					"filetype",
 				},
-				lualine_y = { "encoding" },
+				lualine_y = { "filetype" },
 				lualine_z = {
 					function()
 						return os.date("%R")
@@ -103,6 +102,12 @@ return {
 						highlight = "Directory",
 						separator = true, -- use a "true" to enable the default, or set your own character
 					},
+				},
+			},
+			highlights = {
+				buffer_selected = {
+					bold = true,
+					italic = false,
 				},
 			},
 		},
