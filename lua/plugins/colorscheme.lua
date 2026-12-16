@@ -13,26 +13,4 @@ return {
 			-- vim.api.nvim_set_hl(0, "BufferLineFill", { bg = "#282828" })
 		end,
 	},
-	{
-		"catppuccin/nvim",
-		name = "catppuccin",
-		lazy = true,
-	},
-	{
-		"rose-pine/neovim",
-		name = "rose-pine",
-		lazy = true,
-	},
-	{
-		"vague-theme/vague.nvim",
-		lazy = true,
-	},
-	{
-		"folke/tokyonight.nvim",
-		lazy = true,
-	},
-	{
-		"e-ink-colorscheme/e-ink.nvim",
-		lazy = true,
-	},
 }
