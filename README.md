@@ -25,8 +25,7 @@
 | Category           | Plugins                                                                                 |
 | ------------------ | --------------------------------------------------------------------------------------- |
 | **Plugin manager** | lazy.nvim                                                                               |
-| AI                 | avante, copilot                                                                         |
-| Colorscheme        | gruvbox, catppuccin, rose-pine, vague, tokyonight                                       |
+| Colorscheme        | gruvbox                                       |
 | Editor             | flash, conform, vimtex, trouble, mini-nvim, nvim-ts-autotag, gitsigns, yanky            |
 | Keymaps            | which-key                                                                               |
 | LSP                | mason, mason-lsp-config, mason-tool-installer, nvim-lspconfig                           |
@@ -48,7 +47,6 @@ nvim/
 │   │   ├── options.lua         # Core Neovim settings
 │   │   └── icons.lua           # Icons
 │   ├── plugins/                # Plugin configuration files
-│   │   ├── ai.lua
 │   │   ├── colorscheme.lua
 │   │   ├── editor.lua
 │   │   ├── keymaps.lua
@@ -97,7 +95,6 @@ nvim/
 | aspell                                        | Word suggestions                    |
 | pdfannots                                     | PDF annotation extraction           |
 | Zotero + Better BibTeX plugin                 | Citations                           |
-| espeak-ng and ffmpeg (optional)               | Mp3 conversion                      |
 | Rust (optional)                               | Better performance for some plugins |
 
 </details>
@@ -121,7 +118,7 @@ nvim/
   sudo apt install -y \
     neovim git nodejs npm python3 python3-pip \
     default-jdk texlive-full zathura okular pandoc \
-    ripgrep fd-find aspell espeak-ng ffmpeg curl \
+    ripgrep fd-find aspell curl \
     lua luarocks
 ```
 
@@ -175,7 +172,7 @@ fc-cache -fv ~/.local/share/fonts
     neovim git nodejs python3 python3-pip \
     java-17-openjdk texlive-scheme-full zathura \
     okular pandoc ripgrep fd-find aspell \
-    espeak-ng ffmpeg curl \
+    curl \
     lua luarocks
 ```
 
@@ -229,7 +226,7 @@ fc-cache -fv ~/.local/share/fonts
     neovim git nodejs npm python python-pip \
     jdk17-openjdk texlive-most zathura zathura-pdf-mupdf \
     okular pandoc ripgrep fd aspell \
-    espeak-ng ffmpeg curl \
+    curl \
     lua luarocks
 ```
 
@@ -266,7 +263,6 @@ fc-cache -fv ~/.local/share/fonts
   brew install \
     neovim git node python java \
     pandoc ripgrep fd aspell \
-    espeak-ng ffmpeg \
     lua luarocks
 ```
 
@@ -420,12 +416,6 @@ Replace the paths used for Pandoc bibliography conversion in `~/.config/nvim/lua
      icon = "",
     },
     {
-     "<leader>pT",
-     "<cmd>!pandoc %:p -o %:p:r.txt --citeproc --bibliography=/the/path/to/your/bib/file && espeak-ng -f %:p:r.txt --stdout | ffmpeg -i - -codec:a libmp3lame -qscale:a 2 %:p:r.mp3<cr>",
-     desc = "Text + MP3",
-     icon = "",
-    },
-    {
      "<leader>pp",
      "<cmd>!pandoc %:p -o %:p:r.pdf --citeproc --bibliography=/the/path/to/your/bib/file<cr>",
      desc = "PDF",
@@ -527,31 +517,6 @@ Along with the default Vim motions, the config includes keymaps listed in Which-
 | `<leader>pd` | Word (.docx)           |
 | `<leader>pm` | Markdown               |
 | `<leader>pt` | LaTeX                  |
-| `<leader>pT` | Plain text + MP3 audio |
-
-#### AI (Avante)
-
-| Key          | Action                    |
-| ------------ | ------------------------- |
-| `<leader>aa` | Ask AI                    |
-| `<leader>aC` | Start chat                |
-| `<leader>at` | Toggle sidebar            |
-| `<leader>a?` | Select model              |
-| `<leader>aB` | Add all open buffers      |
-| `<leader>aR` | Display repo map          |
-| `<leader>ac` | Clear chat history        |
-| `<leader>ad` | Toggle debug              |
-| `<leader>af` | Focus                     |
-| `<leader>ah` | Select history            |
-| `<leader>am` | Select ACP Mode           |
-| `<leader>aM` | Select ACP Model          |
-| `<leader>an` | Create new chat           |
-| `<leader>ar` | Refresh                   |
-| `<leader>as` | Toggle suggestion         |
-| `<leader>aS` | Stop                      |
-| `<leader>az` | Toggle Zen Mode           |
-| `<leader>a+` | Select file in NvimTree   |
-| `<leader>a-` | Deselect file in NvimTree |
 
 #### Git
 
@@ -589,7 +554,6 @@ Along with the default Vim motions, the config includes keymaps listed in Which-
 | `<leader>lu` | Mason update            |
 | `<leader>ll` | Mason log               |
 | `<leader>ts` | Toggle spell check      |
-| `<leader>tc` | Toggle Copilot          |
 | `<leader>tC` | Toggle Cloak            |
 | `<leader>tf` | Format                  |
 | `<leader>tl` | Lint                    |
@@ -627,38 +591,6 @@ Citations can be added using the standard BibLaTeX commands (or whatever package
 To add a citation to the `.bib` file. Use the Zotero extension in your browser (ensure that Zotero is running in the background) and the `.bib` file will be automatically updated by the BetterBibTeX for Zotero plugin.
 
 ### Optional
-
-#### AI
-
-##### GitHub Copilot
-
-Run `:Copilot auth` in Neovim and follow the prompts to connect your GitHub account.
-
-Copilot provides inline suggestions and is disabled by default. To enable, hit `<leader>tc`.
-
-##### Avante
-
-API keys can be gotten below
-
-- [Anthropic](https://platform.claude.com/docs/en/api/admin/api_keys/retrieve)
-- [OpenAI](https://openai.com/index/openai-api/)
-- [DeepSeek](https://api-docs.deepseek.com/)
-
-Set your API key(s) as environment variables in your shell config (`~/.bashrc` or `~/.zshrc`):
-
-```bash
-export ANTHROPIC_API_KEY="your-key-here"
-export OPENAI_API_KEY="your-key-here"
-export DEEPSEEK_API_KEY="your-key-here"
-```
-
-Reload your shell.
-
-Use `<leader>a` to access the Avante keymaps.
-
-```bash
-source ~/.bashrc  # or source ~/.zshrc
-```
 
 #### Tmux
 
