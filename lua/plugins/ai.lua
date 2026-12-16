@@ -52,7 +52,6 @@ return {
 			},
 		},
 		dependencies = {
-			"nvim-lua/plenary.nvim",
 			"MunifTanjim/nui.nvim",
 			{ "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
 			--- The below dependencies are optional,
