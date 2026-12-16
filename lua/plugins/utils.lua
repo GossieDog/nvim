@@ -36,7 +36,6 @@ return {
 						global_files = {
 							"/home/ericfan/Documents/SFU-Coursework/Zotero.bib",
 						},
-						bibtex_file = "/home/ericfan/Documents/SFU-Coursework/Zotero.bib",
 						-- Define the search keys to use in the picker
 						search_keys = { "author", "year", "title" },
 						-- Template for the formatted citation
