@@ -47,12 +47,13 @@ return {
 						-- following authors will be replaced by "et al."
 						citation_max_auth = 2,
 						-- Context awareness disabled by default
+						-- Only works with relative path
 						context = true,
 						-- Fallback to global/directory .bib files if context not found
 						-- This setting has no effect if context = false
 						context_fallback = true,
 						-- Wrapping in the preview window is disabled by default
-						wrap = false,
+						wrap = true,
 						-- user defined mappings
 						mappings = {
 							i = {
