@@ -26,13 +26,6 @@ return {
 				{ "<leader>e", "<cmd>NvimTreeToggle<cr>", desc = "Toggle NvimTree" },
 				{ "<leader>q", "<cmd>wa! | qa!<CR>", desc = "Quit", mode = "n" },
 				{
-					"<leader>C",
-					"<cmd>Telescope colorscheme<CR>",
-					desc = "Change Colorscheme",
-					mode = "n",
-					icon = "",
-				},
-				{
 					"<leader>z",
 					function()
 						Snacks.zen()
@@ -116,11 +109,6 @@ return {
 				-- TOOLS GROUP
 				{ "<leader>t", group = "Tools", icon = "" },
 				{ "<leader>ts", "<cmd>set spell!<cr>", desc = "Toggle Spell Check", mode = "n" },
-				{
-					"<leader>tc",
-					"<cmd>lua require('copilot.suggestion').toggle_auto_trigger()<cr>",
-					desc = "Toggle Copilot",
-				},
 				{ "<leader>tC", "<cmd>CloakToggle<cr>", desc = "Toggle Cloak", mode = "n" },
 				{
 					"<leader>tf",
@@ -169,44 +157,6 @@ return {
 				{ "<leader>Sl", "<cmd>SessionManager load_session<CR>", desc = "Load", icon = "󰉖" },
 				{ "<leader>Ss", "<cmd>SessionManager save_current_session<CR>", desc = "Save", icon = "󰆓" },
 
-				-- AI GROUP --
-
-				{ "<leader>a", group = "Avante", icon = "󰚩" },
-				{ "<leader>aa", "<cmd>AvanteAsk<cr>", desc = "Ask" },
-				{ "<leader>aB", "<cmd>lua require('avante.api').add_all_buffers()<cr>", desc = "Add All Open Buffers" },
-				{ "<leader>ac", "<cmd>AvanteClear<cr>", desc = "Clear Chat History" },
-				{ "<leader>aC", "<cmd>AvanteChat<cr>", desc = "Start Chat" },
-				{ "<leader>ad", "<cmd>lua require('avante.api').toggle_debug()<cr>", desc = "Toggle Debug" },
-				{ "<leader>af", "<cmd>AvanteFocus<cr>", desc = "Focus" },
-				{ "<leader>ah", "<cmd>Avante resume<cr>", desc = "Select History" },
-				{ "<leader>an", "<cmd>AvanteChatNew<cr>", desc = "Create New Chat" },
-				{ "<leader>ap", "<cmd>AvanteSwitchProvider<cr>", desc = "Select Provider" },
-				{ "<leader>ar", "<cmd>AvanteRefresh<cr>", desc = "Refresh" },
-				{ "<leader>aR", "<cmd>AvanteShowRepoMap<cr>", desc = "Display Repo Map" },
-				{ "<leader>as", desc = "Toggle Suggestion" },
-				{ "<leader>aS", "<cmd>AvanteStop<cr>", desc = "Stop" },
-				{ "<leader>at", "<cmd>Avante toggle<cr>", desc = "Toggle" },
-				{ "<leader>az", "<cmd>lua require('avante.api').zen_mode()<cr>", desc = "Toggle Zen Mode" },
-				{ "<leader>a?", "<cmd>AvanteModels<cr>", desc = "Select Model" },
-				{ "<leader>am", desc = "Select ACP Mode" },
-				{ "<leader>aM", desc = "Select ACP Model" },
-				{
-					"<leader>a+",
-					function()
-						local tree_ext = require("avante.extensions.nvim_tree")
-						tree_ext.add_file()
-					end,
-					desc = "Select file in NvimTree",
-				},
-				{
-					"<leader>a-",
-					function()
-						local tree_ext = require("avante.extensions.nvim_tree")
-						tree_ext.remove_file()
-					end,
-					desc = "Deselect file in NvimTree",
-				},
-
 				-- PANDOC GROUP --
 
 				{ "<leader>p", group = "Pandoc", icon = "󰈙" },
@@ -227,12 +177,6 @@ return {
 					"<cmd>!pandoc %:p -o %:p:r.tex --citeproc --bibliography=/home/ericfan/Documents/SFU-Coursework/Zotero.bib<cr>",
 					desc = "LaTeX",
 					icon = "",
-				},
-				{
-					"<leader>pT",
-					"<cmd>!pandoc %:p -o %:p:r.txt --citeproc --bibliography=/home/ericfan/Documents/SFU-Coursework/Zotero.bib && espeak-ng -f %:p:r.txt --stdout | ffmpeg -i - -codec:a libmp3lame -qscale:a 2 %:p:r.mp3<cr>",
-					desc = "Text + MP3",
-					icon = "",
 				},
 				{
 					"<leader>pp",
