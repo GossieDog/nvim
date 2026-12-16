@@ -78,7 +78,6 @@ return {
 			{ "L3MON4D3/LuaSnip", version = "v2.*" },
 			"rafamadriz/friendly-snippets",
 			"archie-judd/blink-cmp-words",
-			"Kaiser-Yang/blink-cmp-avante",
 		},
 		event = { "InsertEnter", "CmdlineEnter" },
 
@@ -152,17 +151,8 @@ return {
 			-- elsewhere in your config, without redefining it, due to `opts_extend`
 			snippets = { preset = "luasnip" },
 			sources = {
-				default = { "avante", "lsp", "path", "snippets", "buffer" },
+				default = { "lsp", "path", "snippets", "buffer" },
 				providers = {
-
-					-- Use the avante source
-					avante = {
-						module = "blink-cmp-avante",
-						name = "Avante",
-						opts = {
-							-- options for blink-cmp-avante
-						},
-					},
 
 					-- Use the thesaurus source
 					thesaurus = {
@@ -227,18 +217,6 @@ return {
 		opts_extend = { "sources.default" },
 		config = function(_, opts)
 			require("blink.cmp").setup(opts)
-			vim.api.nvim_create_autocmd("User", {
-				pattern = "BlinkCmpMenuOpen",
-				callback = function()
-					vim.b.copilot_suggestion_hidden = true
-				end,
-			})
-			vim.api.nvim_create_autocmd("User", {
-				pattern = "BlinkCmpMenuClose",
-				callback = function()
-					vim.b.copilot_suggestion_hidden = false
-				end,
-			})
 		end,
 	},
 	{
