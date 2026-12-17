@@ -115,8 +115,10 @@ return {
 
 			completion = {
 				menu = {
+					max_height = 7,
 					border = "rounded",
 					scrollbar = false,
+					scrolloff = 1,
 					draw = {
 						columns = {
 							{ "kind_icon" },
