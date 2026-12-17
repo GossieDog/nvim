@@ -121,30 +121,7 @@ return {
 		"folke/trouble.nvim",
 		cmd = { "Trouble" },
 		dependencies = { "nvim-tree/nvim-web-devicons" },
-		opts = {
-			modes = {
-				diagnostics = {
-					mode = "diagnostics",
-					filter = {
-						severity = {
-							vim.diagnostic.severity.ERROR,
-							vim.diagnostic.severity.WARN,
-							vim.diagnostic.severity.INFO,
-							-- vim.diagnostic.severity.HINT,
-						},
-					},
-					-- preview = {
-					-- 	type = "split",
-					-- 	relative = "editor",
-					-- 	position = "right",
-					-- 	size = 0.3,
-					-- 	wo = {
-					-- 		wrap = true,
-					-- 	},
-					-- },
-				},
-			},
-		},
+		opts = {},
 	},
 	{
 		"nvim-mini/mini.nvim",
