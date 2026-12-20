@@ -30,3 +30,6 @@ require("lazy").setup({
 	-- automatically check for plugin updates
 	checker = { enabled = true },
 })
+
+vim.o.background = "dark"
+vim.cmd([[colorscheme gruvbox]])
