@@ -106,7 +106,10 @@ ls.add_snippets("tex", {
 		t({ "}", "\t\\caption{" }),
 		i(4, "caption"),
 		t({ "}\\label{fig:" }),
-		i(5, { "label" }),
+		f(function(args)
+			local name = args[1][1]:match("([^/]+)$") or ""
+			return (name:gsub("%.[^.]+$", ""))
+		end, { 3 }),
 		t({ "}", "\\end{figure}" }),
 	}),
 
