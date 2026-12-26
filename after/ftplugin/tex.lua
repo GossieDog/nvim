@@ -1,32 +1,3 @@
--- Code for PdfAnnots slightly modified from https://github.com/lervag/vimtex/issues/2294
-local function PdfAnnots()
-	local ok, pdf = pcall(vim.api.nvim_eval, "vimtex#context#get().handler.get_actions().entry.file")
-	if not ok then
-		vim.notify("No file found")
-		return
-	end
-	-- local content = vim.fn.systemlist(string.format('pdfannots "%s"', pdf))
-	local files = vim.split(pdf, ";", { plain = true })
-
-	local pdfs = vim.tbl_filter(function(f)
-		return f:match("%.pdf$")
-	end, files)
-
-	local cmd = { "pdfannots" }
-	vim.list_extend(cmd, pdfs)
-
-	local raw_content = vim.fn.system(cmd)
-	local content = vim.split(raw_content, "\n", { plain = true })
-
-	vim.cmd.new()
-	vim.api.nvim_win_set_height(0, 15)
-	vim.bo.buftype = "nofile"
-	vim.bo.bufhidden = "wipe"
-	vim.bo.swapfile = false
-	vim.bo.filetype = "markdown"
-	vim.api.nvim_buf_set_lines(0, 0, -1, false, content)
-end
-
 local wk = require("which-key")
 
 wk.add({
@@ -56,7 +27,7 @@ wk.add({
 	{ "<localleader>lX", desc = "Reload State" },
 	{ "<localleader>ld", "<cmd>VimtexDocPackage<cr>", desc = "Package Documentation", mode = "n" },
 	{ "<localleader>lw", "<cmd>VimtexCountWords!<CR>", desc = "Word Count" },
-	{ "<localleader>lp", PdfAnnots, desc = "Pull Annotations" },
+	{ "<localleader>lp", desc = "Vimtex Preview Toggle" },
 	{ "<localleader>lP", "<cmd>VimtexContextToggle<cr>", desc = "Toggle Context Menu PDF Viewer" },
 
 	-- TEMPLATE GROUP --
