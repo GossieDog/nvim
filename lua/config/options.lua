@@ -1,4 +1,4 @@
--- Using LazyVim default options
+-- Using modified LazyVim default options
 
 local diagnostic_icons = require("config.icons")
 
@@ -30,11 +30,7 @@ vim.opt.inccommand = "nosplit" -- preview incremental substitute
 vim.opt.jumpoptions = "view"
 vim.opt.laststatus = 3 -- global statusline
 vim.opt.linebreak = true -- Wrap lines at convenient points
-vim.opt.list = true -- Show some invisible characters (tabs...
-vim.opt.mouse = "a" -- Set to a to enable mouse mode
 vim.opt.number = true -- Print line number
-vim.opt.pumblend = 10 -- Popup blend
-vim.opt.pumheight = 10 -- Maximum number of entries in a popup
 vim.opt.relativenumber = true -- Relative line numbers
 vim.opt.ruler = false -- Disable the default ruler
 vim.opt.scrolloff = 10 -- Lines of context
@@ -42,7 +38,7 @@ vim.opt.shiftround = true -- Round indent
 vim.opt.shiftwidth = 2 -- Size of an indent
 vim.opt.shortmess:append({ W = true, I = true, c = true, C = true })
 vim.opt.showmode = false -- Dont show mode since we have a statusline
-vim.opt.sidescrolloff = 8 -- Columns of context
+vim.opt.sidescrolloff = 10 -- Columns of context
 vim.opt.signcolumn = "yes" -- Always show the signcolumn, otherwise it would shift the text each time
 vim.opt.smartcase = true -- Don't ignore case with capitals
 vim.opt.smartindent = true -- Insert indents automatically
@@ -63,6 +59,7 @@ vim.opt.winminwidth = 5 -- Minimum window width
 vim.opt.wrap = true --Enable line wrap
 vim.opt.breakindent = true
 vim.opt.sessionoptions:append("globals")
+vim.opt.swapfile = false
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
