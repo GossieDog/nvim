@@ -60,6 +60,7 @@ vim.opt.wrap = true --Enable line wrap
 vim.opt.breakindent = true
 vim.opt.sessionoptions:append("globals")
 vim.opt.swapfile = false
+vim.opt.showcmd = false
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
