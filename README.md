@@ -29,7 +29,7 @@
 | Editor             | flash, conform, vimtex, trouble, mini-nvim, nvim-ts-autotag, gitsigns, yanky            |
 | Keymaps            | which-key                                                                               |
 | LSP                | mason, mason-lsp-config, mason-tool-installer, nvim-lspconfig                           |
-| UI                 | lualine, bufferline, noice, snacks                                                      |
+| UI                 | lualine, bufferline, snacks                                                      |
 | Util               | telescope, blink-cmp, luasnip, nvim-tree, nvim-treesitter, nvim-treesitter-textobjects, vim-tmux-navigator, undotree, todo-comments |
 | Misc               | neovim-session-manager, nvim-lint, cloak                                    |
 
@@ -62,15 +62,17 @@ nvim/
 │   ├── en.utf-8.add
 │   └── en.utf-8.add.spl
 └── templates/                  # LaTeX document templates
-    ├── APA-*.tex
-    ├── MLA-*.tex
-    ├── Chicago-*.tex
-    ├── Notes*.tex
-    ├── Resume.tex
+    ├── APA-Paper.tex
+    ├── Assignment.tex
+    ├── Chicago-Paper.tex
     ├── Cover-Letter.tex
     ├── Letter.tex
+    ├── MLA-Paper.tex
+    ├── Notes-and-Instructions.tex
+    ├── Notes.tex
     ├── Recipe.tex
     ├── References.tex
+    ├── Resume.tex
     ├── Studying.tex
     └── Thank-You.tex
 ```
@@ -93,7 +95,6 @@ nvim/
 | Pandoc                                        | Document conversion                 |
 | ripgrep, fd                                   | Fast file searching                 |
 | aspell                                        | Word suggestions                    |
-| pdfannots                                     | PDF annotation extraction           |
 | Zotero + Better BibTeX plugin                 | Citations                           |
 | Rust (optional)                               | Better performance for some plugins |
 
@@ -146,12 +147,6 @@ Reload font cache.
 fc-cache -fv ~/.local/share/fonts
 ```
 
-##### pdfannots
-
-```bash
-  pip3 install pdfannots
-```
-
 ##### Rust
 
 ```bash
@@ -200,12 +195,6 @@ Reload font cache.
 fc-cache -fv ~/.local/share/fonts
 ```
 
-##### pdfannots
-
-```bash
-  pip3 install pdfannots
-```
-
 ##### Rust
 
 ```bash
@@ -234,12 +223,6 @@ fc-cache -fv ~/.local/share/fonts
 
 ```bash
   sudo pacman -S --noconfirm ttf-hack-nerd
-```
-
-##### pdfannots
-
-```bash
-  pip install pdfannots
 ```
 
 ##### Rust
@@ -277,7 +260,7 @@ fc-cache -fv ~/.local/share/fonts
 ##### PDF viewer
 
 ```bash
-  brew install --cask okular
+  brew install --cask skim
 ```
 
 ##### Hack Nerd Font
@@ -292,12 +275,6 @@ fc-cache -fv ~/.local/share/fonts
 ```bash
   sudo ln -sfn $(brew --prefix)/opt/openjdk/libexec/openjdk.jdk \
     /Library/Java/JavaVirtualMachines/openjdk.jdk
-```
-
-##### pdfannots
-
-```bash
-  pip3 install pdfannots
 ```
 
 ##### Rust
@@ -348,80 +325,9 @@ Next, open `~/.config/nvim/lua/plugins/utill.lua` in Neovim.
 nvim ~/.config/nvim/lua/plugins/util.lua
 ```
 
-Replace the paths in `global_files` and `bibtex_file` with the one from your Zotero export.
-
-```lua
-    extensions = {
-     bibtex = {
-      -- Depth for the *.bib file
-      depth = 1,
-      -- Custom format for citation label
-      custom_formats = {},
-      -- Format to use for citation label.
-      -- Try to match the filetype by default, or use 'plain'
-      format = "",
-      -- Path to global bibliographies (placed outside of the project)
-      global_files = {
-       "/the/path/to/your/bib/file",
-      },
-      bibtex_file = "/the/path/to/your/bib/file",
-      -- Define the search keys to use in the picker
-      search_keys = { "author", "year", "title" },
-      -- Template for the formatted citation
-      citation_format = "{{author}} ({{year}}), {{title}}.",
-      -- Only use initials for the authors first name
-      citation_trim_firstname = true,
-      -- Max number of authors to write in the formatted citation
-      -- following authors will be replaced by "et al."
-      citation_max_auth = 2,
-      -- Context awareness disabled by default
-      context = true,
-      -- Fallback to global/directory .bib files if context not found
-      -- This setting has no effect if context = false
-      context_fallback = true,
-      -- Wrapping in the preview window is disabled by default
-      wrap = false,
-      -- user defined mappings
-      mappings = {
-       i = {
-        ["<CR>"] = bibtex_actions.key_append("%s"), -- format is determined by filetype if the user has not set it explictly
-        ["<C-e>"] = bibtex_actions.entry_append,
-        ["<C-c>"] = bibtex_actions.citation_append("{{author}} ({{year}}), {{title}}."),
-       },
-      },
-     },
-    },
-```
+Replace the paths in `global_files` and with the one from your Zotero export.
 
 Replace the paths used for Pandoc bibliography conversion in `~/.config/nvim/lua/plugins/keymaps.lua`.
-
-```lua
-    { "<leader>p", group = "Pandoc", icon = "󰈙" },
-    {
-     "<leader>pd",
-     "<cmd>!pandoc %:p -o %:p:r.docx --citeproc --bibliography=/the/path/to/your/bib/file<cr>",
-     desc = "Docx",
-     icon = "",
-    },
-    {
-     "<leader>pm",
-     "<cmd>!pandoc %:p -o %:p:r.md --citeproc --bibliography=/the/path/to/your/bib/file<cr>",
-     desc = "Markdown",
-     icon = "",
-    },
-    {
-     "<leader>pt",
-     "<cmd>!pandoc %:p -o %:p:r.tex --citeproc --bibliography=/the/path/to/your/bib/file<cr>",
-     desc = "LaTeX",
-     icon = "",
-    },
-    {
-     "<leader>pp",
-     "<cmd>!pandoc %:p -o %:p:r.pdf --citeproc --bibliography=/the/path/to/your/bib/file<cr>",
-     desc = "PDF",
-     icon = "󰈦",
-    },
-```
 
 Finally, follow [these](https://www.zotero.org/download/) instructions to add the Zotero Connector extension to your browser.
 
@@ -507,8 +413,8 @@ Along with the default Vim motions, the config includes keymaps listed in Which-
 | `<localleader>lx` | Reload                       |
 | `<localleader>lX` | Reload state                 |
 | `<localleader>la` | Context menu                 |
-| `<localleader>lp` | Toggle Okular context viewer |
-| `<localleader>ln` | View PDF annotations         |
+| `<localleader>lp` | Toggle VimTeX preview |
+| `<localleader>lP` | Toggle Okular context viewer |
 
 #### Export (Pandoc)
 
@@ -516,6 +422,7 @@ Along with the default Vim motions, the config includes keymaps listed in Which-
 | ------------ | ----------------------- |
 | `<leader>pd` | Word (.docx)           |
 | `<leader>pm` | Markdown               |
+| `<leader>pp` | PDF               |
 | `<leader>pt` | LaTeX                  |
 
 #### Git
@@ -568,11 +475,12 @@ Along with the default Vim motions, the config includes keymaps listed in Which-
 | `<leader>ds` | Symbols (Trouble)            |
 | `<leader>dq` | Quickfix List (Trouble)      |
 | `<leader>dd` | Open diagnostic under cursor |
-| `<leader>dt` | Toggle virtual text          |
+| `<leader>dt` | Open todos  |
+| `<leader>dT` | Toggle virtual text          |
 
 </details>
 
-> **Important!** Suggestions from Telescope, Blinkcmp, and Copliot and be cycled through using `<C-j>` and `<C-k>`. To accept, use `<C-y>`.
+> **Important!** Suggestions from Telescope and Blinkcmp can be cycled through using `<C-j>` and `<C-k>`. To accept, use `<C-y>`.
 
 ### LaTeX
 
