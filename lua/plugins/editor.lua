@@ -83,7 +83,7 @@ return {
 		},
 	},
 	{
-		"lervag/vimtex",
+		"NvimTeX/vimtex",
 		lazy = false, -- we don't want to lazy load VimTeX
 		-- tag = "v2.15", -- uncomment to pin to a specific release
 		init = function()
@@ -115,6 +115,13 @@ return {
 					print("Context PDF viewer: zathura")
 				end
 			end, {})
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "VimtexEventInitPost",
+				group = vim.api.nvim_create_augroup("VimtexAutoPreview", { clear = true }),
+				callback = function()
+					vim.fn["vimtex#preview#enable"]()
+				end,
+			})
 		end,
 	},
 	{
