@@ -297,6 +297,14 @@ return {
 			-- vim.g.no_go_maps = true
 		end,
 		config = function()
+			vim.api.nvim_create_autocmd("FileType", {
+				callback = function(args)
+					if args.match == "tex" then
+						return
+					end
+					pcall(vim.treesitter.start, args.buf)
+				end,
+			})
 			local ensure_installed = {
 				"html",
 				"javascript",
@@ -310,6 +318,7 @@ return {
 				"scss",
 				"regex",
 				"yaml",
+				"latex",
 			}
 			require("nvim-treesitter").install(ensure_installed)
 
