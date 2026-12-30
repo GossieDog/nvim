@@ -14,7 +14,6 @@ return {
 				disabled_filetypes = {
 					statusline = {
 						"snacks_dashboard",
-						"NvimTree",
 					},
 				},
 				ignore_focus = {},
