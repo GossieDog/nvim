@@ -319,6 +319,7 @@ return {
 				"regex",
 				"yaml",
 				"latex",
+				"bibtex",
 			}
 			require("nvim-treesitter").install(ensure_installed)
 
