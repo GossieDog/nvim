@@ -6,10 +6,7 @@ return {
 		opts = {
 			search = {
 				exclude = {
-					"notify",
-					"snacks_notif",
 					"cmp_menu",
-					"noice",
 					"flash_prompt",
 					function(win)
 						-- exclude non-focusable windows
