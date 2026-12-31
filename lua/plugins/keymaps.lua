@@ -70,6 +70,7 @@ return {
 				{ "<leader>gj", "<cmd>Gitsigns next_hunk<CR>", desc = "Next Hunk", icon = "󰮰" },
 				{ "<leader>gl", "<cmd>Gitsigns blame_line<CR>", desc = "Line Blame", icon = "󰊢" },
 				{ "<leader>gp", "<cmd>Gitsigns preview_hunk<CR>", desc = "Preview Hunk", icon = "󰆈" },
+				{ "<leader>gw", "<cmd>Gitsigns toggle_word_diff<CR>", desc = "Toggle Word Diff" },
 
 				-- LSP GROUP --
 
