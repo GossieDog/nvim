@@ -106,7 +106,7 @@ return {
 				-- TOOLS GROUP
 				{ "<leader>t", group = "Tools", icon = "" },
 				{ "<leader>ts", "<cmd>set spell!<cr>", desc = "Toggle Spell Check", mode = "n" },
-				{ "<leader>tC", "<cmd>CloakToggle<cr>", desc = "Toggle Cloak", mode = "n" },
+				{ "<leader>tc", "<cmd>CloakToggle<cr>", desc = "Toggle Cloak", mode = "n" },
 				{
 					"<leader>tf",
 					function()
@@ -149,10 +149,10 @@ return {
 
 				-- SESSION GROUP --
 
-				{ "<leader>S", group = "Sessions", icon = "󰆔" },
-				{ "<leader>Sd", "<cmd>SessionManager delete_session<CR>", desc = "Delete", icon = "󰚌" },
-				{ "<leader>Sl", "<cmd>SessionManager load_session<CR>", desc = "Load", icon = "󰉖" },
-				{ "<leader>Ss", "<cmd>SessionManager save_current_session<CR>", desc = "Save", icon = "󰆓" },
+				{ "<leader>s", group = "Sessions", icon = "󰆔" },
+				{ "<leader>sd", "<cmd>SessionManager delete_session<CR>", desc = "Delete", icon = "󰚌" },
+				{ "<leader>sl", "<cmd>SessionManager load_session<CR>", desc = "Load", icon = "󰉖" },
+				{ "<leader>ss", "<cmd>SessionManager save_current_session<CR>", desc = "Save", icon = "󰆓" },
 
 				-- PANDOC GROUP --
 
